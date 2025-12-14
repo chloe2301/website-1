@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">   
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Taoyuan Sharing Platform </title>
+    <link rel="stylesheet" href="styles.css">
+    
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+<link rel="stylesheet" href="https://unpkg.com/leaflet-routing-machine@3.2.12/dist/leaflet-routing-machine.css" />
+<script src="https://unpkg.com/leaflet-routing-machine@3.2.12/dist/leaflet-routing-machine.min.js"></script>
+
+
+
+</head>
+<body>
+    <header>
+        <h2 class ="logo">🏠 Home</h2>
+        <nav class="navigation">
+            <a href="#" id="about-btn">About Us</a>
+            <a href="#" id="services-btn">Services</a>
+            <a href="#" id="events-btn">Events</a>
+            <a href="#">Members</a>
+            <button class="btnLogin-popup">Login</button>
+        </nav>
+        
+    </header>
+
+    <section id="welcome-section">
+        <div class="welcome-content">
+          <h1 id="main-title">Welcome to Taoyuan Sharing Community</h1>
+          <hr class="welcome-divider" />
+          <p id="main-mission">
+            Share, Save, Smile — Free Food, Clothes, Books & Useful Items Around
+            You!
+          </p>
+        </div>
+      </section>
+
+    
+    <!-- ⭐⭐⭐ ABOUT US POPUP MODAL ⭐⭐⭐ -->
+<div class="about-popup">
+    <div class="about-box">
+        <span class="about-close">
+            <ion-icon name="close"></ion-icon>
+        </span>
+
+        <div class="about-wrapper">
+            <div class="about-image">
+                <img src="https://images.unsplash.com/photo-1582213782179-e0d53f98f2ca?" alt="Sharing Image">
+            </div>
+            <div class="about-content">
+                <h2>🌿 About Taoyuan Sharing</h2>
+                <p>
+                    Welcome to Taoyuan Share! Our platform helps students exchange items, 
+                    services, and support each other in a friendly, safe community.
+                </p>
+                <p>
+                    Our mission is to reduce waste, save money, and build strong connections 
+                    between local and international students.
+                </p>
+                </div>
+        </div>
+    </div>
+</div>
+
+
+<!-- ⭐⭐⭐ SERVICES POPUP MODAL ⭐⭐⭐ -->
+<div class="services-popup">
+  <div class="services-box">
+    <span class="services-close">✖</span>
+
+    <div class="services-layout">
+      <!-- LEFT: CATEGORIES -->
+      <aside class="category-board">
+        <h2 class="popup-title">Available Items</h2>
+
+        <button class="cat-btn active" data-cat="food">🍎 Food</button>
+        <button class="cat-btn" data-cat="clothes">👕 Clothes</button>
+        <button class="cat-btn" data-cat="books">📚 Books</button>
+        <button class="cat-btn" data-cat="furniture">🪑 Furniture</button>
+        <button class="cat-btn" data-cat="household">🏠 Household</button>
+        <button class="cat-btn" data-cat="others">✨ Others</button>
+        <!-- ADD DONATION -->
+        <button id="add-donation-btn" class="add-donation-btn">
+        ➕ Add Donation
+  </button>
+      </aside>
+
+      <!-- RIGHT -->
+      <section class="items-area">
+        <!-- ITEMS GRID -->
+        <div id="items-grid" class="items-grid"></div>
+
+        <!-- ITEM DETAIL -->
+        <div id="item-detail" class="item-detail hidden">
+          <img id="detail-img">
+          <div>
+            <h3 id="detail-name"></h3>
+            <p id="detail-desc"></p>
+            <p><strong>Status:</strong> <span id="detail-status"></span></p>
+            <p><strong>Pickup Area:</strong> <span id="detail-area"></span></p>
+            <p><strong>Donor:</strong> <span id="detail-donor"></span></p>
+          </div>
+        </div>
+      </section>
+    </div>
+  </div>
+</div>
+
+
+<!-- Events Popup -->
+<div class="events-popup">
+  <div class="events-box">
+    <span class="events-close" title="Close"><ion-icon name="close"></ion-icon></span>
+
+    <!-- Map container -->
+    <div id="events-map"></div>
+    <!-- Event info container -->
+    <div id="event-info" class="event-info" style="display:none;">
+      <img id="event-img" src="" alt="Event Image" />
+      <h3 id="event-title"></h3>
+      <p><strong>📍 Location:</strong> <span id="event-location"></span></p>
+      <p><strong>🕒 Time:</strong> <span id="event-time"></span></p>
+      <p id="event-desc"></p>
+      <button id="btn-directions">Get Directions from Your Place</button>
+
+    </div>
+  </div>
+</div>
+
+
+    <!-- ⭐⭐⭐ LOGIN & REGISTRATION POPUP MODAL ⭐⭐⭐ -->
+
+
+        <div class="wrapper">
+            <span class="icon-close">
+                <ion-icon name="close"></ion-icon>
+            </span>
+
+            <div class="form-box login">
+                <h2>Login</h2>
+                <form action="#">
+                    <div class="input-box">
+                        <span class="icon"><ion-icon name="mail"></ion-icon></span>
+                        <input type="email" required>
+                        <label>Email</label>
+                    </div>
+                    <div class="input-box">
+                        <span class="icon"><ion-icon name="lock-closed"></ion-icon> </span>
+                        <input type="password" required>
+                        <label>Password</label>
+                    </div>
+                    <div class="remember-forgot">
+                        <label><input type="checkbox">Remember me</label>
+                        <a href="#">Forgot Password?</a>
+                    </div>
+                    <button type="submit" class="btn">Login</button>
+                    <div class="login-register">
+                        <p>Don't have an account? <a href="#" class="register-link">Register</a></p>
+                    </div>
+                </form>
+            </div>
+
+        
+            <div class="form-box register">
+                <h2>Registration</h2>
+                <form action="#">
+                <div class="input-box">
+                    <span class="icon"><ion-icon name="person"></ion-icon>
+                        </span>
+                        <input type="text" required>
+                        <label>Username</label>
+                    </div>
+<div class="input-box">
+    <span class="icon"><ion-icon name="location"></ion-icon></span>
+    <select required>
+        <option value="" disabled selected>Select Your Area (Taoyuan)</option>
+        <option>Zhongli District</option>
+        <option>Taoyuan District</option>
+        <option>Pingzhen District</option>
+        <option>Longtan District</option>
+        <option>Yangmei District</option>
+        <option>Bade District</option>
+        <option>Guishan District</option>
+        <option>Daxi District</option>
+        <option>Luzhu District</option>
+        <option>Dayuan District</option>
+        <option>Xinwu District</option>
+        <option>Guanyin District</option>
+        <option>Fuxing District</option>
+    </select>
+    <label style="top:-5px;">Area</label>
+</div>
+
+<div class="input-box">
+    <span class="icon"><ion-icon name="call"></ion-icon></span>
+    <input type="tel" required pattern="[0-9]{10,}">
+    <label>Phone Number</label>
+</div>
+
+                    <div class="input-box">
+                        <span class="icon"><ion-icon name="mail"></ion-icon></span>
+                        <input type="email" required>
+                        <label>Email</label>
+                    </div>
+
+                    <div class="input-box">
+                        <span class="icon"><ion-icon name="lock-closed"></ion-icon> </span>
+                        <input type="password" required>
+                        <label>Password</label>
+                    </div>
+
+                    <div class="remember-forgot">
+                        <label><input type="checkbox">I agree to the terms & conditions </label>
+                        <a href="#">Forgot Password?</a>
+                    </div>
+
+                    <button type="submit" class="btn">Register</button>
+                    <div class="login-register">
+                        <p>Already have an account? <a href="#" class="login-link">Login</a></p>
+                    </div>
+                </form>
+            </div>
+
+
+        <script src="script.js"></script>
+        <script type="module" src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.esm.js"></script>
+<script nomodule src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.js"></script>
+</body>
+
+</html>
